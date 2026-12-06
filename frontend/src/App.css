@@ -17,6 +17,14 @@
   }
 }
 
+.internshipCounter {
+  font-size: 12px;
+  padding: 5px 10px;
+  border-radius: 5px;
+  color:cadetblue;
+  background: var(--accent-bg);
+}
+
 .hero {
   position: relative;
 
