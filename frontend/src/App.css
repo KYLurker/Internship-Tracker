@@ -17,12 +17,34 @@
   }
 }
 
+.stats {
+  display: flex;
+  gap:30px;
+  justify-content: center;
+}
+
+
+.buttonStack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-start;
+}
+
 .internshipCounter {
   font-size: 12px;
   padding: 5px 10px;
   border-radius: 5px;
   color:cadetblue;
   background: var(--accent-bg);
+}
+
+.banner {
+  background: linear-gradient(to right, rgb(6, 55, 71), rgb(99, 136, 162));
+  color:white;
+  padding:20px;
+  text-align: center;
+  margin-bottom: 50px;
 }
 
 .hero {
@@ -81,15 +103,35 @@
 #next-steps {
   display: flex;
   border-top: 1px solid var(--border);
-  text-align: left;
+  text-align: center;
 
   & > div {
     flex: 1 1 0;
     padding: 32px;
+    text-align: center;
     @media (max-width: 1024px) {
       padding: 24px 20px;
     }
   }
+
+  ul {
+    display: flex;
+  
+    justify-content: center;
+
+    li {
+      flex: 1 1 0;
+      text-align: center;
+
+      a{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+    }
+
+  }
+
 
   .icon {
     margin-bottom: 16px;
@@ -188,5 +230,43 @@
   &::after {
     right: 0;
     border-right-color: var(--border);
+  }
+}
+
+#Table-Stats {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border);
+  text-align: center;
+
+  h2 {
+    font-size:25px;
+  }
+
+  .table-container {
+    margin-top: 50px;
+    display: flex;
+    justify-content: center;
+    text-align: center;
+  }
+
+  table {
+    width:100%;
+    border-collapse: collapse;
+
+    th,td {
+      padding: 12px;
+      border: 1px solid #cbd5e1;
+      text-align: center;
+    }
+
+    th{
+      background-color: bisque;
+      color:black
+    }
+
+    tbody tr:nth-child(even) {
+    background-color: #f1f5f9;
+}
   }
 }

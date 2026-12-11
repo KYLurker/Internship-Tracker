@@ -1,128 +1,75 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
+import { useState } from 'react';
 import './App.css'
+import {Routes, Route} from "react-router";
+import Home from "./pages/Home";
+import Spreadsheet from "./pages/Spreadsheet";
+import { Link } from "react-router";
+
+
+
 
 function App() {
-  const [internCount, setInternCount] = useState(0)
+  const [internCount, setInternCount] = useState(0);
   const [respondCount, setRespondCount] = useState(0);
-
   return (
     <>
-      <section id="center">
-        <div className="hero">
-          {/* <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" /> */}
-        </div>
-        <div>
+      <section>
+        <header className = "banner">
           <h1>Internship Tracker</h1>
           <p>
             Paste in Internships Below
           </p>
-        </div>
+        </header>
         
       </section>
 
-      <div className="ticks"></div>
+
+
+
+
+
+      <Routes>
+        <Route path="/" element={<Home 
+                                  internCount={internCount} 
+                                  setInternCount={setInternCount} 
+                                  respondCount={respondCount} 
+                                  setRespondCount={setRespondCount}
+                                  />} 
+        />
+        <Route path="/spreadsheet" element={<Spreadsheet
+                                            internCount = {internCount}
+                                            setInternCount={setInternCount} 
+                                            respondCount={respondCount} 
+                                            setRespondCount={setRespondCount}
+                                            />} 
+         />
+        
+      </Routes>
+
+
+
+
 
       <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            {/* <use href="/icons.svg#documentation-icon"></use>  */}
-          </svg>
-          <h2>Application Stats</h2>
-          <button
-          type="button"
-          className="counter"
-          onClick={() => setInternCount((internCount) => internCount + 1)}
-        >
-          Interships applied for: {internCount}
-        </button>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setRespondCount((respondCount) => respondCount + 1)}
-        >
-          Interships responeded: {respondCount}
-        </button>
-          
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
+
         <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
+          <h3>Look at my stats</h3>
           <ul>
             <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
+              <Link to="/">Home</Link>
             </li>
             <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
+              <Link to="/spreadsheet">Spreadsheet</Link>
             </li>
             <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
+              <Link to="/form">Form</Link>
             </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
+            
           </ul>
         </div>
       </section>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
+
     </>
   )
 }
