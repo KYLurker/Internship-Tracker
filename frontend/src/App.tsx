@@ -4,7 +4,8 @@ import viteLogo from './assets/vite.svg'
 import './App.css'
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [internCount, setInternCount] = useState(0)
+  const [respondCount, setRespondCount] = useState(0);
 
   return (
     <>
@@ -20,13 +21,7 @@ function App() {
             Paste in Internships Below
           </p>
         </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Interships Completed {count}
-        </button>
+        
       </section>
 
       <div className="ticks"></div>
@@ -34,10 +29,24 @@ function App() {
       <section id="next-steps">
         <div id="docs">
           <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
+            {/* <use href="/icons.svg#documentation-icon"></use>  */}
           </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
+          <h2>Application Stats</h2>
+          <button
+          type="button"
+          className="counter"
+          onClick={() => setInternCount((internCount) => internCount + 1)}
+        >
+          Interships applied for: {internCount}
+        </button>
+        <button
+          type="button"
+          className="counter"
+          onClick={() => setRespondCount((respondCount) => respondCount + 1)}
+        >
+          Interships responeded: {respondCount}
+        </button>
+          
           <ul>
             <li>
               <a href="https://vite.dev/" target="_blank">
